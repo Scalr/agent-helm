@@ -13,9 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Updated
 
-- Default runner image (`task.runner.image.tag`) bumped from `0.6.4` to `0.7.0`. Python goes from 3.14.10 to 3.15.2, kubectl from v1.37.1 to v1.37.3, gcloud from 590.0.1 to 594.0.1, AWS CLI from 2.38.6 to 2.42.4, and Azure CLI from 2.91.0 to 2.93.0. See changes: https://github.com/Scalr/runner/compare/0.6.4...0.7.0
+- Default runner image (`task.runner.image.tag`) bumped from `0.6.4` to `0.7.1`. Python goes from 3.14.10 to 3.15.2, kubectl from v1.37.1 to v1.37.3, gcloud from 590.0.1 to 594.0.1, AWS CLI from 2.38.6 to 2.42.4, and Azure CLI from 2.91.0 to 2.93.0. See changes: https://github.com/Scalr/runner/compare/0.6.4...0.7.1
 
 ### Security
+
+- The new default runner image rebuilds Git LFS 3.8.1 with `github.com/klauspost/compress` 1.20.2 to fix CVE-2026-116591 in zstd downloads. Explicit image overrides must select tag `0.7.1` to receive the fix.
 
 - The controller Role now allows creating Secrets, so task pods use an agent worker token in place of the agent pool token. If you override `rbac.rules`, add `create` on `secrets`.
 
