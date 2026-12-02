@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [UNRELEASED]
 
+## [v0.6.17]
+
+### Updated
+
+- Bumping chart version to v0.6.17 for scalr-agent v1.15.0
+
 **Notable changes** - the default runner image now ships Python 3.15 instead of 3.14 (3.14.10 to 3.15.2). Runs may need attention if hooks, scripts, or provisioners rely on a specific Python version or on packages installed for Python 3.14. Set `task.runner.image.tag: "0.6.4"` to keep the previous image.
 
 ### Updated
