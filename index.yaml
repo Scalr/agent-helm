@@ -1346,6 +1346,71 @@ entries:
       artifacthub.io/category: integration-delivery
       artifacthub.io/changes: |
         - kind: changed
+          description: "Bumping chart version to v0.6.17 for scalr-agent v1.15.0"
+        - kind: changed
+          description: "Default runner image (`task.runner.image.tag`) bumped from `0.6.4` to `0.7.1`. Python goes from 3.14.10 to 3.15.2, kubectl from v1.37.1 to v1.37.3, gcloud from 590.0.1 to 594.0.1, AWS CLI from 2.38.6 to 2.42.4, and Azure CLI from 2.91.0 to 2.93.0. See changes: https://github.com/Scalr/runner/compare/0.6.4...0.7.1"
+        - kind: security
+          description: "The new default runner image rebuilds Git LFS 3.8.1 with `github.com/klauspost/compress` 1.20.2 to fix CVE-2026-116591 in zstd downloads. Explicit image overrides must select tag `0.7.1` to receive the fix."
+        - kind: security
+          description: "The controller Role now allows creating Secrets, so task pods use an agent worker token in place of the agent pool token. If you override `rbac.rules`, add `create` on `secrets`."
+      artifacthub.io/crds: |
+        - kind: AgentTaskTemplate
+          version: v1alpha1
+          name: agenttasktemplate
+          displayName: Agent Task Template
+          description: |
+            Defines a template for tasks that the Scalr Agent controller materializes
+            into Kubernetes Jobs for each Scalr Run.
+      artifacthub.io/displayName: Scalr Agent (Job)
+      artifacthub.io/images: |
+        - name: agent
+          image: scalr/agent:1.15.0
+        - name: runner
+          image: scalr/runner:0.7.1
+      artifacthub.io/links: |
+        - name: Documentation
+          url: https://docs.scalr.io/docs/self-hosted-agents-pools
+        - name: Scalr
+          url: https://scalr.com
+        - name: Source
+          url: https://github.com/Scalr/agent-helm/tree/master/charts/agent-job
+        - name: Changelog
+          url: https://github.com/Scalr/agent-helm/blob/master/charts/agent-job/CHANGELOG.md
+      artifacthub.io/signKey: |
+        fingerprint: 90CF6AB88FFAFFD2BE1A40291C0DB0953B416AA6
+        url: https://scalr.github.io/agent-helm/public-key.asc
+    apiVersion: v2
+    appVersion: 1.15.0
+    created: "2026-12-02T16:45:02.16746272Z"
+    description: 'A Helm chart for deploying the Scalr Agent on a Kubernetes cluster.
+      It uses a job-based model, where each Scalr Run is isolated in its own Kubernetes
+      Job. '
+    digest: 37736906e6116335afb48a1b06e673de14bb61823288372da7eff4cb8c276b90
+    home: https://github.com/Scalr/agent-helm/tree/master/charts/agent-job
+    icon: https://raw.githubusercontent.com/Scalr/agent-helm/master/charts/agent-job/assets/icon.png
+    keywords:
+    - scalr
+    - agent
+    - terraform
+    - opentofu
+    - iac
+    - job
+    - multi-tenancy
+    kubeVersion: '>=1.35.0-0'
+    maintainers:
+    - email: packages@scalr.com
+      name: scalr
+    name: agent-job
+    sources:
+    - https://github.com/Scalr/agent-helm/tree/master/charts/agent-job
+    type: application
+    urls:
+    - https://github.com/Scalr/agent-helm/releases/download/agent-job-0.6.17/agent-job-0.6.17.tgz
+    version: 0.6.17
+  - annotations:
+      artifacthub.io/category: integration-delivery
+      artifacthub.io/changes: |
+        - kind: changed
           description: "Bumping chart version to v0.6.16 for scalr-agent v1.14.0"
       artifacthub.io/crds: |
         - kind: AgentTaskTemplate
@@ -2680,6 +2745,59 @@ entries:
     - https://github.com/Scalr/agent-helm/releases/download/agent-job-0.5.59/agent-job-0.5.59.tgz
     version: 0.5.59
   agent-k8s:
+  - annotations:
+      artifacthub.io/category: integration-delivery
+      artifacthub.io/changes: |
+        - kind: changed
+          description: "Bumping chart version to v0.6.17 for scalr-agent v1.15.0"
+        - kind: changed
+          description: "Default runner image (`agent.container_task_image`) bumped from `scalr/runner:0.6.4` to `scalr/runner:0.7.1`. Python goes from 3.14.10 to 3.15.2, kubectl from v1.37.1 to v1.37.3, gcloud from 590.0.1 to 594.0.1, AWS CLI from 2.38.6 to 2.42.4, and Azure CLI from 2.91.0 to 2.93.0. See changes: https://github.com/Scalr/runner/compare/0.6.4...0.7.1"
+        - kind: security
+          description: "The new default runner image rebuilds Git LFS 3.8.1 with `github.com/klauspost/compress` 1.20.2 to fix CVE-2026-116591 in zstd downloads. Explicit image overrides must select `scalr/runner:0.7.1` to receive the fix."
+      artifacthub.io/displayName: Scalr Agent (Kubernetes)
+      artifacthub.io/images: |
+        - name: agent
+          image: scalr/agent:1.15.0
+        - name: runner
+          image: scalr/runner:0.7.1
+      artifacthub.io/links: |
+        - name: Documentation
+          url: https://docs.scalr.io/docs/self-hosted-agents-pools
+        - name: Scalr
+          url: https://scalr.com
+        - name: Source
+          url: https://github.com/Scalr/agent-helm/tree/master/charts/agent-k8s
+        - name: Changelog
+          url: https://github.com/Scalr/agent-helm/blob/master/charts/agent-k8s/CHANGELOG.md
+      artifacthub.io/signKey: |
+        fingerprint: 90CF6AB88FFAFFD2BE1A40291C0DB0953B416AA6
+        url: https://scalr.github.io/agent-helm/public-key.asc
+    apiVersion: v2
+    appVersion: 1.15.0
+    created: "2026-12-02T16:45:02.370714298Z"
+    description: 'A Helm chart for deploying the Scalr Agent on a Kubernetes cluster.
+      Deploys an agent controller with a set of agent workers and executes runs in
+      isolated pods. '
+    digest: de2a2e172387bc82a30fe97d4b062d87ee17487708cec044fc954d2cce2308f5
+    home: https://github.com/Scalr/agent-helm/tree/master/charts/agent-k8s
+    icon: https://raw.githubusercontent.com/Scalr/agent-helm/master/charts/agent-job/assets/icon.png
+    keywords:
+    - scalr
+    - agent
+    - terraform
+    - opentofu
+    - iac
+    - multi-tenancy
+    maintainers:
+    - email: packages@scalr.com
+      name: scalr
+    name: agent-k8s
+    sources:
+    - https://github.com/Scalr/agent-helm/tree/master/charts/agent-k8s
+    type: application
+    urls:
+    - https://github.com/Scalr/agent-helm/releases/download/agent-k8s-0.6.17/agent-k8s-0.6.17.tgz
+    version: 0.6.17
   - annotations:
       artifacthub.io/category: integration-delivery
       artifacthub.io/changes: |
@@ -4914,6 +5032,51 @@ entries:
       artifacthub.io/category: integration-delivery
       artifacthub.io/changes: |
         - kind: changed
+          description: "Bumping chart version to v0.7.7 for scalr-agent v1.15.0"
+      artifacthub.io/displayName: Scalr Agent (Local)
+      artifacthub.io/images: |
+        - name: agent-runner
+          image: scalr/agent:1.15.0
+      artifacthub.io/links: |
+        - name: Documentation
+          url: https://docs.scalr.io/docs/self-hosted-agents-pools
+        - name: Scalr
+          url: https://scalr.com
+        - name: Source
+          url: https://github.com/Scalr/agent-helm/tree/master/charts/agent-local
+        - name: Changelog
+          url: https://github.com/Scalr/agent-helm/blob/master/charts/agent-local/CHANGELOG.md
+      artifacthub.io/signKey: |
+        fingerprint: 90CF6AB88FFAFFD2BE1A40291C0DB0953B416AA6
+        url: https://scalr.github.io/agent-helm/public-key.asc
+    apiVersion: v2
+    appVersion: 1.15.0
+    created: "2026-12-02T16:45:02.665963531Z"
+    description: 'A Helm chart for deploying the Scalr Agent on a Kubernetes cluster.
+      Deploys a static number of agents and executes runs in shared agent pods. '
+    digest: ab678a2155b83f5f0342789dbaa5afa386b2b2b7319b82355c38d37e5d421ffc
+    home: https://github.com/Scalr/agent-helm/tree/master/charts/agent-local
+    icon: https://raw.githubusercontent.com/Scalr/agent-helm/master/charts/agent-job/assets/icon.png
+    keywords:
+    - scalr
+    - agent
+    - terraform
+    - opentofu
+    - iac
+    maintainers:
+    - email: packages@scalr.com
+      name: scalr
+    name: agent-local
+    sources:
+    - https://github.com/Scalr/agent-helm/tree/master/charts/agent-local
+    type: application
+    urls:
+    - https://github.com/Scalr/agent-helm/releases/download/agent-local-0.7.7/agent-local-0.7.7.tgz
+    version: 0.7.7
+  - annotations:
+      artifacthub.io/category: integration-delivery
+      artifacthub.io/changes: |
+        - kind: changed
           description: "Bumping chart version to v0.7.6 for scalr-agent v1.14.0"
       artifacthub.io/displayName: Scalr Agent (Local)
       artifacthub.io/images: |
@@ -6188,4 +6351,4 @@ entries:
     urls:
     - https://github.com/Scalr/agent-helm/releases/download/agent-local-0.5.40/agent-local-0.5.40.tgz
     version: 0.5.40
-generated: "2026-11-24T12:40:18.36117355Z"
+generated: "2026-12-02T16:45:02.666653476Z"
