@@ -17,9 +17,6 @@ serviceAccount:
   # -- Whether to automount the service account token in pods.
   # @section -- Service account
   automountToken: true
-  # -- Token expiration period in seconds.
-  # @section -- Service account
-  tokenTTL: 3600
   # -- Annotations for the service account.
   # @section -- Service account
   annotations: {}

@@ -1,0 +1,21 @@
+suite: Task template
+templates:
+  - task.yaml
+set:
+  agent.token: dummy
+tests:
+  - it: gives task pods no service account token
+    asserts:
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.automountServiceAccountToken
+          value: false
+      - notContains:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          content:
+            name: sa-token
+          any: true
+      - notContains:
+          path: spec.jobTemplate.spec.template.spec.containers[1].volumeMounts
+          content:
+            name: sa-token
+          any: true

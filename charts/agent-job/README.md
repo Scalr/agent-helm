@@ -1081,7 +1081,6 @@ The chart exposes `agent.extraEnv` (and the per-container `agent.controller.extr
 | serviceAccount.create | bool | `true` | Create a Kubernetes service account for the Scalr Agent. |
 | serviceAccount.labels | object | <pre>{}</pre> | Additional labels for the service account. |
 | serviceAccount.name | string | `""` | Name of the service account. Generated if not set and create is true. |
-| serviceAccount.tokenTTL | int | `3600` | Token expiration period in seconds. |
 
 ### Task
 

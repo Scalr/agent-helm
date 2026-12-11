@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [UNRELEASED]
 
+### Security
+
+- Task pods no longer get the controller service account token. Requires agent 1.16.0 or later. ([SCALRCORE-40253](https://scalr-labs.atlassian.net/browse/SCALRCORE-40253))
+
+### Removed
+
+- `serviceAccount.tokenTTL`. ([SCALRCORE-40253](https://scalr-labs.atlassian.net/browse/SCALRCORE-40253))
+
 ## [v0.6.17]
 
 ### Updated
