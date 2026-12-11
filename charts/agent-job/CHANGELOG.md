@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- **BREAKING:** Task pods no longer get the controller service account token. Requires agent 1.16.0 or later: remove or update an `agent.image.tag` pin before upgrading. ([SCALRCORE-40253](https://scalr-labs.atlassian.net/browse/SCALRCORE-40253))
+- **BREAKING:** Task pods no longer get the controller service account token. Agents older than 1.16.0 need it to cancel runs and check the runner container. If `agent.image.tag` pins an older agent, remove or update the pin before upgrading the chart. ([SCALRCORE-40253](https://scalr-labs.atlassian.net/browse/SCALRCORE-40253))
 
 ### Removed
 
