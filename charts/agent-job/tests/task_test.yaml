@@ -19,3 +19,12 @@ tests:
           content:
             name: sa-token
           any: true
+  - it: gives the worker its namespace without the service account token
+    asserts:
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[1].env
+          content:
+            name: SCALR_AGENT_KUBERNETES_NAMESPACE
+            valueFrom:
+              fieldRef:
+                fieldPath: metadata.namespace

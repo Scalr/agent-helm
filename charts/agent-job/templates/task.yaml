@@ -188,6 +188,10 @@ spec:
                 value: "kubernetes-job"
               - name: SCALR_AGENT_KUBERNETES_MODE
                 value: "worker"
+              - name: SCALR_AGENT_KUBERNETES_NAMESPACE
+                valueFrom:
+                  fieldRef:
+                    fieldPath: metadata.namespace
               - name: SCALR_AGENT_KUBERNETES_TASK_STARTUP_TIMEOUT_SECONDS
                 value: {{ .Values.task.startupTimeoutSeconds | quote }}
               - name: SCALR_AGENT_WORKER_ON_STOP_ACTION
