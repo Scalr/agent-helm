@@ -587,9 +587,8 @@ See detailed guides:
 
 ### Data Volume Persistence
 
-The default configuration uses ephemeral `emptyDir` storage. Since the workspace volume does not need to be shared or persisted between runs, we recommend using an ephemeral volume so that it is bound to the lifetime of the run and automatically destroyed when the Job is deleted.
-
-Optionally, you can configure a PVC using `persistence.data.enabled` and `persistence.data.persistentVolumeClaim` options, similar to the [cache volume configuration](#cache-volume-persistence).
+Each task pod gets its own `emptyDir` by default. Sharing a data PVC with `persistence.data.enabled=true` is deprecated.
+Back up any data you need before disabling this option. Helm removes the PVC if the chart created it.
 
 ## Security
 
