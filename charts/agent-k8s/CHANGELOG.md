@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [UNRELEASED]
 
+**Upgrade recommendation**
+
+If an upgraded worker picks up a pending task pod created by the old controller, manually
+canceling the run may not stop the current command. Tasks already running when the upgrade
+starts are unaffected.
+
+For busy pools, consider scaling the controller Deployment to zero replicas and waiting for
+its task pods (`app.kubernetes.io/name=agent-k8s-task`) to finish before running `helm upgrade`.
+If you do, restore the controller's previous replica count after the worker DaemonSet rolls out.
+
 ## [v0.6.17]
 
 ### Updated
