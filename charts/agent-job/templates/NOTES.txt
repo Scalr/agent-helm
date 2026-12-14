@@ -1,0 +1,6 @@
+{{- if .Values.persistence.data.enabled -}}
+WARNING: persistence.data.enabled=true is deprecated. Set it to false.
+{{- if not .Values.persistence.data.persistentVolumeClaim.claimName }}
+  Back up any data you need first. Disabling this option removes the data PVC.
+{{- end }}
+{{- end -}}
