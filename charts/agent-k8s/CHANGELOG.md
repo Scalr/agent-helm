@@ -19,6 +19,12 @@ For busy pools, consider scaling the controller Deployment to zero replicas and 
 its task pods (`app.kubernetes.io/name=agent-k8s-task`) to finish before running `helm upgrade`.
 If you do, restore the controller's previous replica count after the worker DaemonSet rolls out.
 
+## [v0.6.18]
+
+### Updated
+
+- Bumping chart version to v0.6.18 for scalr-agent v1.16.0
+
 ## [v0.6.17]
 
 ### Updated

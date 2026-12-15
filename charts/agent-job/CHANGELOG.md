@@ -22,6 +22,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **BREAKING:** Task pods no longer get the controller service account token. Agents older than 1.17.0 need it to cancel runs and check the runner container. If `agent.image.tag` pins an older agent, remove or update the pin before upgrading the chart. ([SCALRCORE-40253](https://scalr-labs.atlassian.net/browse/SCALRCORE-40253))
 - The controller role no longer grants `pods/exec`. ([SCALRCORE-40253](https://scalr-labs.atlassian.net/browse/SCALRCORE-40253))
 
+## [v0.6.18]
+
+### Updated
+
+- Bumping chart version to v0.6.18 for scalr-agent v1.16.0
+
 ## [v0.6.17]
 
 ### Updated
