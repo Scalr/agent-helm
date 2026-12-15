@@ -1,0 +1,36 @@
+suite: Data persistence deprecation
+templates:
+  - NOTES.txt
+set:
+  agent.token: dummy
+tests:
+  - it: warns about deprecation and removal of the chart-managed PVC
+    set:
+      persistence.data.enabled: true
+    asserts:
+      - matchRegexRaw:
+          pattern: 'persistence\.data\.enabled=true is deprecated.*false'
+      - matchRegexRaw:
+          pattern: 'removes the data PVC'
+
+  - it: omits the removal notice for an existing claim
+    release:
+      upgrade: true
+    set:
+      persistence.data.enabled: true
+      persistence.data.persistentVolumeClaim.claimName: existing-data
+    asserts:
+      - matchRegexRaw:
+          pattern: 'persistence\.data\.enabled=true is deprecated'
+      - notMatchRegexRaw:
+          pattern: 'removes the data PVC'
+
+  - it: omits the warning by default
+    asserts: &no_warning
+      - notMatchRegexRaw:
+          pattern: 'persistence\.data'
+
+  - it: omits the warning when only the cache persists
+    set:
+      persistence.cache.enabled: true
+    asserts: *no_warning

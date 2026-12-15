@@ -17,9 +17,6 @@ serviceAccount:
   # -- Whether to automount the service account token in pods.
   # @section -- Service account
   automountToken: true
-  # -- Token expiration period in seconds.
-  # @section -- Service account
-  tokenTTL: 3600
   # -- Annotations for the service account.
   # @section -- Service account
   annotations: {}
@@ -52,9 +49,6 @@ rbac:
     - apiGroups: [""]
       resources: ["pods/log"]
       verbs: ["get"]
-    - apiGroups: [""]
-      resources: ["pods/exec"]
-      verbs: ["get", "create"]
     - apiGroups: [""]
       resources: ["pods/status"]
       verbs: ["get", "patch", "update"]
@@ -709,9 +703,7 @@ persistence:
   # This directory is mounted to the worker sidecar container.
   # @section -- Persistence
   data:
-    # -- Enable persistent storage for data directory.
-    # When false, uses emptyDir (ephemeral, recommended for most use cases as each run gets fresh workspace).
-    # When true, uses PVC (persistent across pod restarts, useful for debugging or sharing data between runs).
+    # -- Use a shared data PVC (deprecated). Defaults to one `emptyDir` per task pod.
     # @section -- Persistence
     enabled: false
 
