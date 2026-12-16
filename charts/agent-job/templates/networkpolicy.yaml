@@ -29,12 +29,15 @@ spec:
         protocol: UDP
       - port: 53
         protocol: TCP
-    # Allow all external egress except the IMDS endpoint.
+    # Allow all external egress except the IMDS endpoints.
     # 169.254.169.254 is the link-local address used by AWS, GCP, and Azure
     # to serve instance metadata including node-level cloud credentials.
+    # 169.254.169.252 is the GKE metadata server, which serves the same
+    # metadata on port 988 when Workload Identity Federation is enabled.
     - to:
       - ipBlock:
           cidr: 0.0.0.0/0
           except:
             - 169.254.169.254/32
+            - 169.254.169.252/32
 {{- end }}

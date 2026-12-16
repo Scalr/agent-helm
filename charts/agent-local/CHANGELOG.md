@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [UNRELEASED]
 
+### Security
+
+- When `allowMetadataService` is `false`, agent pods also cannot reach the GKE metadata server at `169.254.169.252`. On GKE with Workload Identity Federation it serves the pod's credentials on port 988, which bypassed the block on `169.254.169.254`.
+
 ## [v0.7.8]
 
 ### Updated

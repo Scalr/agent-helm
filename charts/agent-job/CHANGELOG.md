@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **BREAKING:** Task pods no longer get the controller service account token. Agents older than 1.17.0 need it to cancel runs and check the runner container. If `agent.image.tag` pins an older agent, remove or update the pin before upgrading the chart. ([SCALRCORE-40253](https://scalr-labs.atlassian.net/browse/SCALRCORE-40253))
 - The controller role no longer grants `pods/exec`. ([SCALRCORE-40253](https://scalr-labs.atlassian.net/browse/SCALRCORE-40253))
+- When `task.allowMetadataService` is `false`, task pods also cannot reach the GKE metadata server at `169.254.169.252`. On GKE with Workload Identity Federation it serves the pod's credentials on port 988, which bypassed the block on `169.254.169.254`.
 
 ## [v0.6.18]
 
