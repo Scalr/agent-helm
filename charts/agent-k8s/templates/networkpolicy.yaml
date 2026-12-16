@@ -18,4 +18,6 @@ spec:
           except:
             # Deny access to IMDS
             - 169.254.169.254/32
+            # Deny access to the GKE metadata server
+            - 169.254.169.252/32
 {{- end }}

@@ -19,6 +19,10 @@ For busy pools, consider scaling the controller Deployment to zero replicas and 
 its task pods (`app.kubernetes.io/name=agent-k8s-task`) to finish before running `helm upgrade`.
 If you do, restore the controller's previous replica count after the worker DaemonSet rolls out.
 
+### Security
+
+- When `restrictMetadataService` is `true`, agent pods also cannot reach the GKE metadata server at `169.254.169.252`. On GKE with Workload Identity Federation it serves the pod's credentials on port 988, which bypassed the block on `169.254.169.254`.
+
 ## [v0.6.18]
 
 ### Updated
