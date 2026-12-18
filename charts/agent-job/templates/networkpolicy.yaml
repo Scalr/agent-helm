@@ -34,10 +34,15 @@ spec:
     # to serve instance metadata including node-level cloud credentials.
     # 169.254.169.252 is the GKE metadata server, which serves the same
     # metadata on port 988 when Workload Identity Federation is enabled.
+    # Cilium treats 169.254.169.252 as the node itself, so on GKE Dataplane V2
+    # the node subnet must be excluded too (task.networkPolicy.excludedCIDRs).
     - to:
       - ipBlock:
           cidr: 0.0.0.0/0
           except:
             - 169.254.169.254/32
             - 169.254.169.252/32
+            {{- with dig "networkPolicy" "excludedCIDRs" (list) .Values.task }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
 {{- end }}

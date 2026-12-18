@@ -64,6 +64,28 @@ tests:
               - 169.254.169.254/32
               - 169.254.169.252/32
 
+  - it: excludes the configured CIDRs as well
+    set:
+      task.networkPolicy.excludedCIDRs:
+        - 10.20.8.0/24
+    asserts:
+      - equal:
+          path: spec.egress[1].to[0].ipBlock.except
+          value:
+            - 169.254.169.254/32
+            - 169.254.169.252/32
+            - 10.20.8.0/24
+
+  - it: keeps the metadata service block when values predate excludedCIDRs
+    set:
+      task.networkPolicy: null
+    asserts:
+      - equal:
+          path: spec.egress[1].to[0].ipBlock.except
+          value:
+            - 169.254.169.254/32
+            - 169.254.169.252/32
+
   - it: is not rendered when the metadata service is allowed
     set:
       task.allowMetadataService: true

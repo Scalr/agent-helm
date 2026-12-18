@@ -556,6 +556,11 @@ task:
     # @section -- Task
     dnsEgressTo:
       - namespaceSelector: {}
+    # -- CIDRs that task pods may not reach, added to the metadata service addresses.
+    # On GKE Dataplane V2, add the node subnet, or task pods can still reach the GKE metadata server.
+    # See [GKE Dataplane V2](#gke-dataplane-v2).
+    # @section -- Task
+    excludedCIDRs: []
 
   # -- Additional volumes for task job pods.
   # @section -- Task
