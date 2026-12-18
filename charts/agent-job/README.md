@@ -607,10 +607,25 @@ Ensure your cluster uses a CNI plugin that supports egress NetworkPolicies. Test
 |-----------|--------------------------------------------------------------------------------------|:------------:|
 | AWS EKS   | Amazon VPC CNI (data plane) + Calico for network policy only (tigera-operator with `cni.type: AmazonVPC`) | ✅ |
 | GKE       | Dataplane V1 (Calico)                                                               | ❌ |
-| GKE       | [Dataplane V2](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/dataplane-v2) (Cilium/eBPF) | ✅ |
+| GKE       | [Dataplane V2](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/dataplane-v2) (Cilium/eBPF) | ✅ with the node subnet in `task.networkPolicy.excludedCIDRs`, see [GKE Dataplane V2](#gke-dataplane-v2) |
 | Azure AKS | Azure CNI (network plugin) + Cilium (network data-plane)                          | ✅ |
 
 **Note (EKS):** Pod networking is provided by Amazon VPC CNI. Calico is used only as the network policy engine (no Calico data plane); the VPC CNI is patched so Calico can enforce policy (e.g. `ANNOTATE_POD_IP=true` on the aws-node DaemonSet)
+
+#### GKE Dataplane V2
+
+On GKE with Workload Identity Federation, the GKE metadata server runs on every node and serves the pod's Google credentials on `169.254.169.252:988`. Cilium treats that address as the node itself. Any allowed CIDR that contains the node IP also allows `169.254.169.252`, so the default policy does not block it.
+
+Add the subnet of your cluster nodes to `task.networkPolicy.excludedCIDRs`:
+
+```yaml
+task:
+  networkPolicy:
+    excludedCIDRs:
+      - 10.0.0.0/24 # the node subnet of the cluster
+```
+
+Task pods then cannot reach any node IP, including NodePort and hostNetwork services. To check the block, run a pod with the task pod labels and request `http://169.254.169.252:988/computeMetadata/v1/instance/service-accounts/default/token` with the `Metadata-Flavor: Google` header. The request must time out.
 
 ### DNS Egress on Cilium
 
@@ -1097,6 +1112,7 @@ The chart exposes `agent.extraEnv` (and the per-container `agent.controller.extr
 | task.jobAnnotations | object | <pre>{}</pre> | Additional annotations for the Job (workload object). |
 | task.jobLabels | object | <pre>{}</pre> | Additional labels for the Job (workload object). |
 | task.networkPolicy.dnsEgressTo | list | <pre>[<br>&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;"namespaceSelector":&nbsp;{}<br>&nbsp;&nbsp;}<br>]</pre> | NetworkPolicy peers that task pods may reach on port 53 (UDP and TCP). The default allows every namespace. See [DNS Egress on Cilium](#dns-egress-on-cilium) for large Cilium clusters. |
+| task.networkPolicy.excludedCIDRs | list | <pre>[]</pre> | CIDRs that task pods may not reach, added to the metadata service addresses. On GKE Dataplane V2, add the node subnet, or task pods can still reach the GKE metadata server. See [GKE Dataplane V2](#gke-dataplane-v2). |
 | task.nodeSelector | object | <pre>{}</pre> | Node selector for assigning task job pods to specific nodes. Example: `--set task.nodeSelector."node-type"="agent-worker"` |
 | task.podAnnotations | object | <pre>{}</pre> | Task-specific pod annotations (merged with global.podAnnotations, overrides duplicate keys). |
 | task.podDisruptionBudget | object | <pre>{<br>&nbsp;&nbsp;"enabled":&nbsp;true,<br>&nbsp;&nbsp;"maxUnavailable":&nbsp;0,<br>&nbsp;&nbsp;"minAvailable":&nbsp;null<br>}</pre> | PodDisruptionBudget configuration for task pods. Protects in-flight task pods from voluntary disruptions (e.g. node upgrades, drains) via the Eviction API. With the default `maxUnavailable: 0`, a draining node waits for a running task to finish on its own before evicting it, instead of killing it mid-run. Tasks are short-lived, so node upgrades still proceed through their normal flow (GKE/kubectl drain has its own timeout). |
