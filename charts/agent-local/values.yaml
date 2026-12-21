@@ -115,6 +115,13 @@ agent:
   # @section -- Agent
   providerNetworkMirrors: []
 
+  # -- Confine run code with Landlock. Can be off, auto or on. A run then reads the system
+  # software and the caches, and writes only in its own run directory. `auto` runs unconfined
+  # when the node kernel has no Landlock, `on` stops the agent. See [Run Sandbox](#run-sandbox).
+  # <br>Exports [`SCALR_AGENT_SUBPROCESS_SANDBOX`](https://docs.scalr.io/docs/configuration#scalr_agent_subprocess_sandbox).
+  # @section -- Agent
+  subprocessSandbox: "off"
+
   # -- mTLS client certificate configuration for mutual TLS authentication with Scalr.
   # <br>Exports [`SCALR_AGENT_TLS_CERT_FILE`](https://docs.scalr.io/docs/configuration#scalr_agent_tls_cert_file) and [`SCALR_AGENT_TLS_KEY_FILE`](https://docs.scalr.io/docs/configuration#scalr_agent_tls_key_file).
   # @section -- Agent.TLS

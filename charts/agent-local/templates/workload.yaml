@@ -14,6 +14,7 @@
   "SCALR_AGENT_DATA_DIR"
   "SCALR_AGENT_CACHE_DIR"
   "SCALR_AGENT_PROVIDER_NETWORK_MIRRORS"
+  "SCALR_AGENT_SUBPROCESS_SANDBOX"
   "SCALR_AGENT_TOKEN"
   "SCALR_AGENT_TLS_CERT_FILE"
   "SCALR_AGENT_TLS_KEY_FILE"
@@ -197,6 +198,10 @@ spec:
             {{- if .Values.agent.providerNetworkMirrors }}
             - name: SCALR_AGENT_PROVIDER_NETWORK_MIRRORS
               value: {{ toJson .Values.agent.providerNetworkMirrors | quote }}
+            {{- end }}
+            {{- if ne (.Values.agent.subprocessSandbox | default "off") "off" }}
+            - name: SCALR_AGENT_SUBPROCESS_SANDBOX
+              value: {{ .Values.agent.subprocessSandbox | quote }}
             {{- end }}
             - name: SCALR_AGENT_TOKEN
               valueFrom:

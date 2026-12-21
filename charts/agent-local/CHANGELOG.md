@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [UNRELEASED]
 
+### Added
+
+- New `agent.subprocessSandbox` value confines run code with Landlock. It is `off` by default and needs an agent image with `SCALR_AGENT_SUBPROCESS_SANDBOX` support and Linux 5.19 or later on the nodes. With `auto` or `on`, a run writes only in its own run directory and cannot read the agent's files or other runs.
+
 ## [v0.7.7]
 
 ### Updated

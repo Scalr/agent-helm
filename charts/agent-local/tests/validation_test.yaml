@@ -244,6 +244,7 @@ tests:
               - SCALR_AGENT_DATA_DIR
               - SCALR_AGENT_CACHE_DIR
               - SCALR_AGENT_PROVIDER_NETWORK_MIRRORS
+              - SCALR_AGENT_SUBPROCESS_SANDBOX
               - SCALR_AGENT_TOKEN
               - SCALR_AGENT_TLS_CERT_FILE
               - SCALR_AGENT_TLS_KEY_FILE

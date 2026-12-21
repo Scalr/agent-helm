@@ -196,6 +196,7 @@ tests:
               - SCALR_AGENT_DATA_DIR
               - SCALR_AGENT_CACHE_DIR
               - SCALR_AGENT_PROVIDER_NETWORK_MIRRORS
+              - SCALR_AGENT_SUBPROCESS_SANDBOX
               - SCALR_AGENT_TOKEN
               - SCALR_AGENT_TLS_CERT_FILE
               - SCALR_AGENT_TLS_KEY_FILE
@@ -204,3 +205,21 @@ tests:
               - KUBERNETES_WORKLOAD_KIND
               - KUBERNETES_POD_NAME
               - KUBERNETES_POD_UID\s*$
+
+  - it: omits the sandbox variable when the sandbox is off
+    asserts:
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: SCALR_AGENT_SUBPROCESS_SANDBOX
+          any: true
+
+  - it: exports the sandbox mode
+    set:
+      agent.subprocessSandbox: auto
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: SCALR_AGENT_SUBPROCESS_SANDBOX
+            value: auto

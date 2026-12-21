@@ -354,6 +354,27 @@ Scalr Environments. Give each pool access only to the resources its group needs.
 
 If you want to manage a single agent deployment across different teams within your organization, consider using the [`agent-job`](../agent-job) chart.
 
+### Run Sandbox
+
+Set `agent.subprocessSandbox` to `auto` or `on` to confine the code of each run with
+[Landlock](https://docs.kernel.org/userspace-api/landlock.html). It is `off` by default.
+
+A confined run reads and executes the system software, the provider and binary caches and the
+agent hooks. It writes only in its own run directory, and `TMPDIR` points inside it. It cannot
+open the agent's files, the service account token, `/proc`, `/tmp` or the directory of another
+run, also when a symlink leads there. Network access does not change.
+
+- `auto` runs unconfined and logs an error when the node kernel has no Landlock.
+- `on` stops the agent when the sandbox cannot be enforced.
+
+The agent logs `Subprocess sandbox enabled` at startup when the sandbox is active.
+
+Landlock needs Linux 5.19 or later with the Landlock security module enabled on the nodes.
+Hooks that write outside the run directory, call `sudo` or use tools installed outside the
+system directories fail in the sandbox. Grant more paths with the
+`SCALR_AGENT_SUBPROCESS_SANDBOX_READ_PATHS` and `SCALR_AGENT_SUBPROCESS_SANDBOX_WRITE_PATHS`
+variables in `extraEnv`.
+
 ### Agent Security Context
 
 Agent pods inherit their Linux user, group, seccomp, and capability settings from `securityContext` configuration. The defaults run the container as the non-root UID/GID `1000`, drop all Linux capabilities, and enforce a read-only root filesystem.
@@ -586,6 +607,7 @@ $ helm install scalr-agent scalr-charts/agent-local \
 | agent.dataDir | string | `"/var/lib/scalr-agent/data"` | Data directory where the agent stores workspace data (configuration versions, modules, and providers). This directory must be readable, writable, and executable. <br>Exports [`SCALR_AGENT_DATA_DIR`](https://docs.scalr.io/docs/configuration#scalr_agent_data_dir). |
 | agent.providerNetworkMirrors | list | <pre>[]</pre> | OpenTofu/Terraform provider network mirrors, as a list of mirror objects. Each entry has a required `url`, an optional `token` bearer credential, and an optional `include` list of provider source address patterns (`hostname/namespace/type`, `*` matches a whole segment; defaults to all providers). Note: a `token` set here is rendered into the pod spec as a plain env value. <br>Exports [`SCALR_AGENT_PROVIDER_NETWORK_MIRRORS`](https://docs.scalr.io/docs/configuration#scalr_agent_provider_network_mirrors). |
 | agent.shutdownMode | string | `"graceful"` | The agent termination behaviour. Can be graceful, force or drain. <br>Exports [`SCALR_AGENT_WORKER_ON_STOP_ACTION`](https://docs.scalr.io/docs/configuration#scalr_agent_worker_on_stop_action). |
+| agent.subprocessSandbox | string | `"off"` | Confine run code with Landlock. Can be off, auto or on. A run then reads the system software and the caches, and writes only in its own run directory. `auto` runs unconfined when the node kernel has no Landlock, `on` stops the agent. See [Run Sandbox](#run-sandbox). <br>Exports [`SCALR_AGENT_SUBPROCESS_SANDBOX`](https://docs.scalr.io/docs/configuration#scalr_agent_subprocess_sandbox). |
 | agent.token | string | `""` | The agent pool token. <br>Exports [`SCALR_AGENT_TOKEN`](https://docs.scalr.io/docs/configuration#scalr_agent_token). |
 | agent.tokenExistingSecret | object | <pre>{<br>&nbsp;&nbsp;"key":&nbsp;"token",<br>&nbsp;&nbsp;"name":&nbsp;""<br>}</pre> | Pre-existing Kubernetes secret for the Scalr Agent token. |
 | agent.tokenExistingSecret.key | string | `"token"` | Key within the secret that holds the token value. |

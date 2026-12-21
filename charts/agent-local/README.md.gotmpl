@@ -398,6 +398,27 @@ Scalr Environments. Give each pool access only to the resources its group needs.
 
 If you want to manage a single agent deployment across different teams within your organization, consider using the [`agent-job`](../agent-job) chart.
 
+### Run Sandbox
+
+Set `agent.subprocessSandbox` to `auto` or `on` to confine the code of each run with
+[Landlock](https://docs.kernel.org/userspace-api/landlock.html). It is `off` by default.
+
+A confined run reads and executes the system software, the provider and binary caches and the
+agent hooks. It writes only in its own run directory, and `TMPDIR` points inside it. It cannot
+open the agent's files, the service account token, `/proc`, `/tmp` or the directory of another
+run, also when a symlink leads there. Network access does not change.
+
+- `auto` runs unconfined and logs an error when the node kernel has no Landlock.
+- `on` stops the agent when the sandbox cannot be enforced.
+
+The agent logs `Subprocess sandbox enabled` at startup when the sandbox is active.
+
+Landlock needs Linux 5.19 or later with the Landlock security module enabled on the nodes.
+Hooks that write outside the run directory, call `sudo` or use tools installed outside the
+system directories fail in the sandbox. Grant more paths with the
+`SCALR_AGENT_SUBPROCESS_SANDBOX_READ_PATHS` and `SCALR_AGENT_SUBPROCESS_SANDBOX_WRITE_PATHS`
+variables in `extraEnv`.
+
 ### Agent Security Context
 
 Agent pods inherit their Linux user, group, seccomp, and capability settings from `securityContext` configuration. The defaults run the container as the non-root UID/GID `1000`, drop all Linux capabilities, and enforce a read-only root filesystem.

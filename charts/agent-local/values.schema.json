@@ -14,6 +14,16 @@
                     ],
                     "default": "graceful",
                     "description": "Shutdown mode for the agent service"
+                },
+                "subprocessSandbox": {
+                    "type": "string",
+                    "enum": [
+                        "off",
+                        "auto",
+                        "on"
+                    ],
+                    "default": "off",
+                    "description": "Landlock sandbox mode for run code"
                 }
             }
         },
