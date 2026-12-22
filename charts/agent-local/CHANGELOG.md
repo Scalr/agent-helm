@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [UNRELEASED]
 
+## [v0.7.9]
+
+### Updated
+
+- Bumping chart version to v0.7.9 for scalr-agent v1.17.0
+
 ### Security
 
 - When `allowMetadataService` is `false`, agent pods also cannot reach the GKE metadata server at `169.254.169.252`. On GKE with Workload Identity Federation it serves the pod's credentials on port 988, which bypassed the block on `169.254.169.254`.
