@@ -1346,6 +1346,77 @@ entries:
       artifacthub.io/category: integration-delivery
       artifacthub.io/changes: |
         - kind: changed
+          description: "Bumping chart version to v0.7.0 for scalr-agent v1.17.0"
+        - kind: added
+          description: "`task.networkPolicy.excludedCIDRs` adds CIDRs that task pods may not reach. On GKE Dataplane V2, add the node subnet: without it task pods can still reach the GKE metadata server at `169.254.169.252:988`. See [GKE Dataplane V2](README.md#gke-dataplane-v2)."
+        - kind: deprecated
+          description: "`persistence.data.enabled=true` uses shared mounts that break run isolation and can cause agent errors."
+        - kind: removed
+          description: "`serviceAccount.tokenTTL`. ([SCALRCORE-40253](https://scalr-labs.atlassian.net/browse/SCALRCORE-40253))"
+        - kind: security
+          description: "**BREAKING:** Task pods no longer get the controller service account token. Agents older than 1.17.0 need it to cancel runs and check the runner container. If `agent.image.tag` pins an older agent, remove or update the pin before upgrading the chart. ([SCALRCORE-40253](https://scalr-labs.atlassian.net/browse/SCALRCORE-40253))"
+        - kind: security
+          description: "The controller role no longer grants `pods/exec`. ([SCALRCORE-40253](https://scalr-labs.atlassian.net/browse/SCALRCORE-40253))"
+        - kind: security
+          description: "When `task.allowMetadataService` is `false`, the policy also excludes the GKE metadata server at `169.254.169.252`. On GKE with Workload Identity Federation it serves the pod's credentials on port 988. On GKE Dataplane V2 this takes effect only with the node subnet in `task.networkPolicy.excludedCIDRs`."
+      artifacthub.io/crds: |
+        - kind: AgentTaskTemplate
+          version: v1alpha1
+          name: agenttasktemplate
+          displayName: Agent Task Template
+          description: |
+            Defines a template for tasks that the Scalr Agent controller materializes
+            into Kubernetes Jobs for each Scalr Run.
+      artifacthub.io/displayName: Scalr Agent (Job)
+      artifacthub.io/images: |
+        - name: agent
+          image: scalr/agent:1.17.0
+        - name: runner
+          image: scalr/runner:0.7.1
+      artifacthub.io/links: |
+        - name: Documentation
+          url: https://docs.scalr.io/docs/self-hosted-agents-pools
+        - name: Scalr
+          url: https://scalr.com
+        - name: Source
+          url: https://github.com/Scalr/agent-helm/tree/master/charts/agent-job
+        - name: Changelog
+          url: https://github.com/Scalr/agent-helm/blob/master/charts/agent-job/CHANGELOG.md
+      artifacthub.io/signKey: |
+        fingerprint: 90CF6AB88FFAFFD2BE1A40291C0DB0953B416AA6
+        url: https://scalr.github.io/agent-helm/public-key.asc
+    apiVersion: v2
+    appVersion: 1.17.0
+    created: "2026-12-22T14:33:26.652932981Z"
+    description: 'A Helm chart for deploying the Scalr Agent on a Kubernetes cluster.
+      It uses a job-based model, where each Scalr Run is isolated in its own Kubernetes
+      Job. '
+    digest: 4c53669b5cedeb33b0ccfbfd2443c572b8fe4589fd130cb7710cf36203974527
+    home: https://github.com/Scalr/agent-helm/tree/master/charts/agent-job
+    icon: https://raw.githubusercontent.com/Scalr/agent-helm/master/charts/agent-job/assets/icon.png
+    keywords:
+    - scalr
+    - agent
+    - terraform
+    - opentofu
+    - iac
+    - job
+    - multi-tenancy
+    kubeVersion: '>=1.35.0-0'
+    maintainers:
+    - email: packages@scalr.com
+      name: scalr
+    name: agent-job
+    sources:
+    - https://github.com/Scalr/agent-helm/tree/master/charts/agent-job
+    type: application
+    urls:
+    - https://github.com/Scalr/agent-helm/releases/download/agent-job-0.7.0/agent-job-0.7.0.tgz
+    version: 0.7.0
+  - annotations:
+      artifacthub.io/category: integration-delivery
+      artifacthub.io/changes: |
+        - kind: changed
           description: "Bumping chart version to v0.6.18 for scalr-agent v1.16.0"
       artifacthub.io/crds: |
         - kind: AgentTaskTemplate
@@ -2804,6 +2875,57 @@ entries:
     - https://github.com/Scalr/agent-helm/releases/download/agent-job-0.5.59/agent-job-0.5.59.tgz
     version: 0.5.59
   agent-k8s:
+  - annotations:
+      artifacthub.io/category: integration-delivery
+      artifacthub.io/changes: |
+        - kind: changed
+          description: "Bumping chart version to v0.6.19 for scalr-agent v1.17.0"
+        - kind: security
+          description: "When `restrictMetadataService` is `true`, agent pods also cannot reach the GKE metadata server at `169.254.169.252`. On GKE with Workload Identity Federation it serves the pod's credentials on port 988, which bypassed the block on `169.254.169.254`."
+      artifacthub.io/displayName: Scalr Agent (Kubernetes)
+      artifacthub.io/images: |
+        - name: agent
+          image: scalr/agent:1.17.0
+        - name: runner
+          image: scalr/runner:0.7.1
+      artifacthub.io/links: |
+        - name: Documentation
+          url: https://docs.scalr.io/docs/self-hosted-agents-pools
+        - name: Scalr
+          url: https://scalr.com
+        - name: Source
+          url: https://github.com/Scalr/agent-helm/tree/master/charts/agent-k8s
+        - name: Changelog
+          url: https://github.com/Scalr/agent-helm/blob/master/charts/agent-k8s/CHANGELOG.md
+      artifacthub.io/signKey: |
+        fingerprint: 90CF6AB88FFAFFD2BE1A40291C0DB0953B416AA6
+        url: https://scalr.github.io/agent-helm/public-key.asc
+    apiVersion: v2
+    appVersion: 1.17.0
+    created: "2026-12-22T14:33:26.877894308Z"
+    description: 'A Helm chart for deploying the Scalr Agent on a Kubernetes cluster.
+      Deploys an agent controller with a set of agent workers and executes runs in
+      isolated pods. '
+    digest: 6529eab5c0d70e57976a853fab9e1a9723800aa5a69726626a08b78a7d546785
+    home: https://github.com/Scalr/agent-helm/tree/master/charts/agent-k8s
+    icon: https://raw.githubusercontent.com/Scalr/agent-helm/master/charts/agent-job/assets/icon.png
+    keywords:
+    - scalr
+    - agent
+    - terraform
+    - opentofu
+    - iac
+    - multi-tenancy
+    maintainers:
+    - email: packages@scalr.com
+      name: scalr
+    name: agent-k8s
+    sources:
+    - https://github.com/Scalr/agent-helm/tree/master/charts/agent-k8s
+    type: application
+    urls:
+    - https://github.com/Scalr/agent-helm/releases/download/agent-k8s-0.6.19/agent-k8s-0.6.19.tgz
+    version: 0.6.19
   - annotations:
       artifacthub.io/category: integration-delivery
       artifacthub.io/changes: |
@@ -5140,6 +5262,53 @@ entries:
       artifacthub.io/category: integration-delivery
       artifacthub.io/changes: |
         - kind: changed
+          description: "Bumping chart version to v0.7.9 for scalr-agent v1.17.0"
+        - kind: security
+          description: "When `allowMetadataService` is `false`, agent pods also cannot reach the GKE metadata server at `169.254.169.252`. On GKE with Workload Identity Federation it serves the pod's credentials on port 988, which bypassed the block on `169.254.169.254`."
+      artifacthub.io/displayName: Scalr Agent (Local)
+      artifacthub.io/images: |
+        - name: agent-runner
+          image: scalr/agent:1.17.0
+      artifacthub.io/links: |
+        - name: Documentation
+          url: https://docs.scalr.io/docs/self-hosted-agents-pools
+        - name: Scalr
+          url: https://scalr.com
+        - name: Source
+          url: https://github.com/Scalr/agent-helm/tree/master/charts/agent-local
+        - name: Changelog
+          url: https://github.com/Scalr/agent-helm/blob/master/charts/agent-local/CHANGELOG.md
+      artifacthub.io/signKey: |
+        fingerprint: 90CF6AB88FFAFFD2BE1A40291C0DB0953B416AA6
+        url: https://scalr.github.io/agent-helm/public-key.asc
+    apiVersion: v2
+    appVersion: 1.17.0
+    created: "2026-12-22T14:33:27.150347901Z"
+    description: 'A Helm chart for deploying the Scalr Agent on a Kubernetes cluster.
+      Deploys a static number of agents and executes runs in shared agent pods. '
+    digest: 74040277fd4d175c7de94bc65e6789a7d1ed2c1cac4c4908b29da592819030fc
+    home: https://github.com/Scalr/agent-helm/tree/master/charts/agent-local
+    icon: https://raw.githubusercontent.com/Scalr/agent-helm/master/charts/agent-job/assets/icon.png
+    keywords:
+    - scalr
+    - agent
+    - terraform
+    - opentofu
+    - iac
+    maintainers:
+    - email: packages@scalr.com
+      name: scalr
+    name: agent-local
+    sources:
+    - https://github.com/Scalr/agent-helm/tree/master/charts/agent-local
+    type: application
+    urls:
+    - https://github.com/Scalr/agent-helm/releases/download/agent-local-0.7.9/agent-local-0.7.9.tgz
+    version: 0.7.9
+  - annotations:
+      artifacthub.io/category: integration-delivery
+      artifacthub.io/changes: |
+        - kind: changed
           description: "Bumping chart version to v0.7.8 for scalr-agent v1.16.0"
       artifacthub.io/displayName: Scalr Agent (Local)
       artifacthub.io/images: |
@@ -6504,4 +6673,4 @@ entries:
     urls:
     - https://github.com/Scalr/agent-helm/releases/download/agent-local-0.5.40/agent-local-0.5.40.tgz
     version: 0.5.40
-generated: "2026-12-15T12:56:41.649833612Z"
+generated: "2026-12-22T14:33:27.150764666Z"
