@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [UNRELEASED]
 
+## [v0.6.19]
+
+### Updated
+
+- Bumping chart version to v0.6.19 for scalr-agent v1.17.0
+
 **Upgrade recommendation**
 
 If an upgraded worker picks up a pending task pod created by the old controller, manually

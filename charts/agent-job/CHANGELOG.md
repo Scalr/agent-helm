@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [UNRELEASED]
 
+## [v0.7.0]
+
+### Updated
+
+- Bumping chart version to v0.7.0 for scalr-agent v1.17.0
+
 ### Added
 
 - `task.networkPolicy.excludedCIDRs` adds CIDRs that task pods may not reach. On GKE Dataplane V2, add the node subnet: without it task pods can still reach the GKE metadata server at `169.254.169.252:988`. See [GKE Dataplane V2](README.md#gke-dataplane-v2).
