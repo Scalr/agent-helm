@@ -156,6 +156,8 @@ jobs:
           client-id: ${{vars.SUDO_GHA_CLIENT_ID}}
           private-key: ${{secrets.SUDO_GHA_APP_PRIVATE_KEY}}
           owner: ${{ github.repository_owner }}
+          repositories: actions
+          permission-contents: read
 
       - name: Checkout Release Thread Action
         continue-on-error: true
